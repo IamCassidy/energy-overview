@@ -1,9 +1,9 @@
 from logging.config import fileConfig
 
 from alembic import context
-from energy.config import settings
 from sqlalchemy import engine_from_config, pool
 
+from energy.config import settings
 from energy.db import models  # noqa: F401  (registriert die Modelle)
 from energy.db.base import Base
 
