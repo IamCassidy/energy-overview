@@ -12,7 +12,7 @@ from energy.db.models import Meter, MeterKind
 from energy.schemas.meter import MeterCreate
 from energy.services.meters import create_meter
 
-TEST_DB = "energie_test"
+TEST_DB = "energy_test"
 
 
 @pytest.fixture(scope="session")
