@@ -11,7 +11,9 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     func,
+    literal_column,
 )
+from sqlalchemy.dialects.postgresql import ExcludeConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from energy.db.base import Base
@@ -72,6 +74,12 @@ class Price(Base):
         CheckConstraint("unit_price >= 0", name="unit_price_non_negative"),
         CheckConstraint("base_fee_per_month >= 0", name="base_fee_non_negative"),
         CheckConstraint("valid_to IS NULL OR valid_to >= valid_from", name="valid_range"),
+        ExcludeConstraint(
+            ("kind", "="),
+            (literal_column("daterange(valid_from, valid_to, '[]')"), "&&"),
+            using="gist",
+            name="ex_price_no_overlap",
+        ),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)

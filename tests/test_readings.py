@@ -2,12 +2,12 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from energy.services.errors import DuplicateError, ReadingError
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from energy.db.models import Meter
 from energy.schemas.meter import ReadingCreate
+from energy.services.errors import DuplicateError, ReadingError
 from energy.services.readings import add_reading, consumption_periods, list_readings
 
 

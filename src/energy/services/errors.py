@@ -12,3 +12,11 @@ class DuplicateError(EnergyError):
 
 class ReadingError(EnergyError):
     pass
+
+
+class PriceError(EnergyError):
+    pass
+
+
+class NoPriceError(EnergyError):
+    pass
