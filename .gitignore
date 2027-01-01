@@ -1,11 +1,20 @@
-# Python-generated files
-__pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
-
-# Virtual environments
-.venv
+# Secrets
 .env
+.env.*
+!.env.example
+
+# Test- und Tool-Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# NiceGUI (lokaler Storage)
+.nicegui/
+
+# Logs und DB-Dumps
+*.log
+*.dump
+backups/
