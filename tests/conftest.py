@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 
 import pytest
-from sqlalchemy import Engine, create_engine
+from sqlalchemy import Engine, create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
@@ -20,6 +20,8 @@ def engine() -> Iterator[Engine]:
     url = make_url(settings.database_url.get_secret_value()).set(database=TEST_DB)
     engine = create_engine(url)
     assert engine.url.database == TEST_DB  # Sicherheitsnetz: nie die echte DB löschen
+    with engine.begin() as conn:
+        conn.execute(text("CREATE EXTENSION IF NOT EXISTS btree_gist"))
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
     yield engine
